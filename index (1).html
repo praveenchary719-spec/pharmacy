@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TeleHealth — Virtual Appointments & e-Prescriptions</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="index.css" />
+    <link rel="icon" type="image/x-icon" href="images/mybussinesslogo.png" />
+</head>
+<body>
+    <header class="header">
+        <div class="brand">
+            <div class="logo-circle">TH</div>
+            <div>
+                <label class="title">TeleHealth</label>
+                <span class="subtitle">Virtual appointments • e-Prescriptions • Records</span>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <ul id="navlist">
+                <li><a onclick="navigateSection('home')">Home</a></li>
+                <li><a onclick="navigateSection('patient')">Patient</a></li>
+                <li><a onclick="navigateSection('doctor')">Doctor</a></li>
+                <li><a onclick="navigateSection('pharmacist')">Pharmacist</a></li>
+                <li><a onclick="navigateSection('admin')">Admin</a></li>
+            </ul>
+            <div class="menu" onclick="menuClick()">&#9776;</div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HOME -->
+        <section id="home" class="section hero">
+            <div class="hero-left">
+                <h1>Remote healthcare, simplified.</h1>
+                <p>Book virtual consultations, receive secure e-prescriptions, and access your medical records anytime.</p>
+                <div class="cta-row">
+                    <button onclick="navigateSection('patient')" class="btn">Book Appointment</button>
+                    <button onclick="navigateSection('doctor')" class="btn ghost">For Doctors</button>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="card small">
+                    <h3>Next available</h3>
+                    <p><strong>Dr. Ananya Rao</strong><br/>Cardiology • 10:30 AM • Nov 13, 2025</p>
+                </div>
+                <div class="card small">
+                    <h3>Quick features</h3>
+                    <ul>
+                        <li>Secure records</li>
+                        <li>Video consultations (placeholder)</li>
+                        <li>e-Prescription delivery</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PATIENT -->
+        <section id="patient" class="section">
+            <h2>Patient Portal</h2>
+            <div class="cols">
+                <div class="card">
+                    <h3>Book Virtual Appointment</h3>
+                    <form id="bookForm">
+                        <label>Full name<input type="text" name="patientName" required></label>
+                        <label>Email<input type="email" name="email" required></label>
+                        <label>Choose doctor
+                            <select name="doctor">
+                                <option>Dr. Ananya Rao — Cardiology</option>
+                                <option>Dr. Ravi Kumar — General</option>
+                                <option>Dr. Priya Singh — Dermatology</option>
+                            </select>
+                        </label>
+                        <label>Date<input type="date" name="date" required></label>
+                        <label>Time<input type="time" name="time" required></label>
+                        <div class="form-actions">
+                            <button class="btn" type="submit">Confirm Booking</button>
+                            <button class="btn ghost" type="button" onclick="navigateSection('home')">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>Your Records & Lab Reports</h3>
+                    <div id="recordsList" class="records">
+                        <!-- dummy records -->
+                        <div class="record">
+                            <div><strong>BP Report</strong><small> • Sep 04, 2025</small></div>
+                            <div><button class="btn small" onclick="viewReport('BP Report')">View</button></div>
+                        </div>
+                        <div class="record">
+                            <div><strong>Blood Test</strong><small> • Oct 22, 2025</small></div>
+                            <div><button class="btn small" onclick="viewReport('Blood Test')">View</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOCTOR -->
+        <section id="doctor" class="section alt">
+            <h2>Doctor Dashboard</h2>
+            <div class="cols">
+                <div class="card">
+                    <h3>Today's Appointments</h3>
+                    <ul class="appointments" id="appointmentsList">
+                        <li>
+                            <div><strong>Bhavana T.</strong><small> • 11:00 AM</small></div>
+                            <div><button class="btn small" onclick="startConsult('Bhavana T.')">Start</button></div>
+                        </li>
+                        <li>
+                            <div><strong>Ravi P.</strong><small> • 12:00 PM</small></div>
+                            <div><button class="btn small" onclick="startConsult('Ravi P.')">Start</button></div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Write e-Prescription</h3>
+                    <form id="prescForm">
+                        <label>Patient name<input type="text" name="pname" required></label>
+                        <label>Medications<textarea name="meds" rows="4" required placeholder="Medicine — dose — days"></textarea></label>
+                        <label>Notes<textarea name="notes" rows="2" placeholder="Optional"></textarea></label>
+                        <div class="form-actions">
+                            <button class="btn" type="submit">Issue e-Prescription</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHARMACIST -->
+        <section id="pharmacist" class="section">
+            <h2>Pharmacist Console</h2>
+            <div class="card">
+                <h3>Pending e-Prescriptions</h3>
+                <div id="prescList">
+                    <!-- sample prescriptions -->
+                    <div class="presc">
+                        <div>
+                            <strong>Bhavana T.</strong><small> • Issued Nov 11, 2025</small>
+                            <div class="muted">Paracetamol 500mg — 1-0-1 — 5 days</div>
+                        </div>
+                        <div>
+                            <button class="btn small" onclick="markFulfilled(this)">Mark Fulfilled</button>
+                        </div>
+                    </div>
+                    <div class="presc">
+                        <div>
+                            <strong>Ravi P.</strong><small> • Issued Nov 10, 2025</small>
+                            <div class="muted">Cetirizine 10mg — 0-0-1 — 7 days</div>
+                        </div>
+                        <div><button class="btn small" onclick="markFulfilled(this)">Mark Fulfilled</button></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN -->
+        <section id="admin" class="section alt">
+            <h2>Admin Panel</h2>
+            <div class="cols">
+                <div class="card small">
+                    <h3>Platform Health</h3>
+                    <p>Users: <strong>1,254</strong><br/>Active sessions: <strong>28</strong></p>
+                </div>
+                <div class="card">
+                    <h3>Manage Users (stub)</h3>
+                    <table class="mini-table">
+                        <thead><tr><th>Name</th><th>Role</th><th>Action</th></tr></thead>
+                        <tbody>
+                            <tr><td>Bhavana</td><td>Patient</td><td><button class="btn small">Suspend</button></td></tr>
+                            <tr><td>Dr. Ananya</td><td>Doctor</td><td><button class="btn small">Edit</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">Copyright © 2025 • SATYA & DHANA INDUSTRIES . PVT LIMITED</footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
